@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Stream | Mallorca vs Barcelona - August 16, 2025</title>
+    <style>
+        :root {
+            --primary: #004D98; /* Barca blue */
+            --secondary: #A50044; /* Barca garnet */
+            --accent: #FFD700; /* Gold for CTAs */
+            --dark-bg: #121212;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .countdown-timer {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .match-info {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .teams img {
+            height: 80px;
+            width: auto;
+            margin: 0 25px;
+        }
+
+        .vs {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .match-time {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .countdown {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 25px 0;
+            color: var(--accent);
+        }
+
+        .countdown span {
+            display: inline-block;
+            min-width: 50px;
+        }
+
+        /* Button Styles */
+        .cta-button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin: 15px 0;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .offer-button {
+            background: var(--accent);
+            color: black;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .offer-button:hover {
+            background: #ffc600;
+            transform: translateY(-2px);
+        }
+
+        .offer-banner {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .offer-banner p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .video-placeholder {
+            position: relative;
+            background: #000;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-placeholder img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: red;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* Floating Offer */
+        .floating-offer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            z-index: 100;
+            max-width: 300px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-offer p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Commentary Ticker */
+        .commentary-ticker {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 0;
+            margin: 20px 0;
+            border-top: 1px solid var(--primary);
+            border-bottom: 1px solid var(--primary);
+            overflow: hidden;
+        }
+
+        .ticker-header {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            display: inline-block;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        /* Offers Grid */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .offer-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .offer-card h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .offer-card p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .online-count {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-message .user {
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 30px 5%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .sponsors {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sponsor-logo {
+            height: 40px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .sponsor-logo:hover {
+            opacity: 1;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-top: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .teams img {
+                height: 50px;
+                margin: 0 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .countdown {
+                font-size: 1.4rem;
+            }
+
+            .floating-offer {
+                max-width: 200px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Live<span>Football</span>HQ</a>
+        <div class="countdown-timer">LIVE IN <span id="countdown">00:00:00</span></div>
+    </header>
+
+    <section class="hero">
+        <div class="match-info">
+            <div class="teams">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/43/RCD_Mallorca.svg/1200px-RCD_Mallorca.svg.png" alt="Mallorca">
+                <span class="vs">VS</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/1200px-FC_Barcelona_%28crest%29.svg.png" alt="Barcelona">
+            </div>
+            <h1>MALLORCA vs BARCELONA</h1>
+            <p class="match-time">Saturday, August 16, 2025 | 1:30 PM ET</p>
+            
+            <div class="countdown">
+                <span id="days">00</span>d : 
+                <span id="hours">00</span>h : 
+                <span id="minutes">00</span>m : 
+                <span id="seconds">00</span>s
+            </div>
+            
+            <a href="#stream" class="cta-button">WATCH LIVE NOW</a>
+            
+            <div class="offer-banner">
+                <p>Unlock HD Stream + Free Betting Tips</p>
+                <a href="https://singingfiles.com/show.php?l=0&u=1315854&id=70869" class="offer-button">CLAIM OFFER</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="stream" class="video-container">
+        <div class="video-placeholder">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Stream starting soon">
+            <div class="watermark">LIVE</div>
+        </div>
+        
+        <div class="floating-offer">
+            <p>Exclusive: Get 5.0 Odds Boost!</p>
+            <a href="https://www.profitableratecpm.com/naiuqcmkh?key=c654a95f7befa7abd9a5df760cf0a526" class="offer-button">GET ODDS BOOST</a>
+        </div>
+    </section>
+
+    <div class="commentary-ticker">
+        <div class="ticker-header">LIVE COMMENTARY</div>
+        <marquee behavior="scroll" direction="left">
+            ⚽ Match starting soon... | 🔴 200,000+ viewers watching | ⏱️ Kickoff in 15 minutes | 🎁 Special offers available
+        </marquee>
+    </div>
+
+    <section class="offers-grid">
+        <div class="offer-card">
+            <h3>FREE STREAM ACCESS</h3>
+            <p>Complete 1 quick offer to unlock HD quality</p>
+            <a href="https://singingfiles.com/show.php?l=0&u=1315854&id=70869" class="offer-button">UNLOCK NOW</a>
+        </div>
+        
+        <div class="offer-card">
+            <h3>5.0 ODDS BOOST</h3>
+            <p>Claim your exclusive betting bonus</p>
+            <a href="https://www.profitableratecpm.com/naiuqcmkh?key=c654a95f7befa7abd9a5df760cf0a526" class="offer-button">CLAIM BONUS</a>
+        </div>
+    </section>
+
+    <div class="chat-widget">
+        <div class="chat-header">
+            <span>LIVE CHAT</span>
+            <span class="online-count">2,453 online</span>
+        </div>
+        <div class="chat-messages">
+            <div class="chat-message">
+                <span class="user">BarcaFan2025:</span> Can't wait for the match!
+            </div>
+            <div class="chat-message">
+                <span class="user">Messi10:</span> Anyone got the stream link?
+            </div>
+            <div class="chat-message">
+                <span class="user">LiveSupport:</span> Complete the offer above for HD access
+            </div>
+            <div class="chat-message">
+                <span class="user">FootballLover:</span> That odds boost is legit, just claimed it!
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type your message...">
+            <button>Send</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="sponsors">
+            <img src="https://via.placeholder.com/150x60?text=SPONSOR+1" class="sponsor-logo" alt="Sponsor 1">
+            <img src="https://via.placeholder.com/150x60?text=SPONSOR+2" class="sponsor-logo" alt="Sponsor 2">
+            <img src="https://via.placeholder.com/150x60?text=SPONSOR+3" class="sponsor-logo" alt="Sponsor 3">
+        </div>
+        <div class="disclaimer">
+            Disclaimer: This is an independent streaming platform not affiliated with La Liga or the clubs. Offers are provided by third parties. 
+            We may receive compensation for clicks or completed offers. Must be 18+ to participate in betting offers.
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const matchTime = new Date("August 16, 2025 13:30:00 EDT").getTime();
+            const now = new Date().getTime();
+            const distance = matchTime - now;
+            
+            // Update header countdown
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Update detailed countdown
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.querySelector(".countdown").innerHTML = "LIVE NOW";
+                document.getElementById("countdown").innerHTML = "LIVE";
+            }
+        }
+
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+
+        // Fake chat messages to simulate activity
+        const chatMessages = [
+            "Just claimed the offer, stream is perfect!",
+            "Barcelona to win 3-0!",
+            "How do I get the odds boost?",
+            "Mallorca looking strong this season",
+            "Click the yellow button for the offer",
+            "This chat is popping!",
+            "5 minutes to kickoff!!!",
+            "Anyone else using the betting tips?"
+        ];
+
+        const chatUsers = [
+            "FootyFan99",
+            "LaLigaExpert",
+            "BettingPro",
+            "SoccerLover",
+            "LiveSupport",
+            "BarcaForever",
+            "MallorcaFan",
+            "StreamViewer"
+        ];
+
+        function addChatMessage() {
+            const chatContainer = document.querySelector('.chat-messages');
+            const randomMessage = chatMessages[Math.floor(Math.random() * chatMessages.length)];
+            const randomUser = chatUsers[Math.floor(Math.random() * chatUsers.length)];
+            
+            const messageElement = document.createElement('div');
+            messageElement.className = 'chat-message';
+            messageElement.innerHTML = `<span class="user">${randomUser}:</span> ${randomMessage}`;
+            
+            chatContainer.appendChild(messageElement);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Random interval between 5-15 seconds for next message
+            setTimeout(addChatMessage, 5000 + Math.random() * 10000);
+        }
+
+        // Start chat simulation after 3 seconds
+        setTimeout(addChatMessage, 3000);
+
+        // Handle chat input
+        document.querySelector('.chat-input button').addEventListener('click', function() {
+            const input = document.querySelector('.chat-input input');
+            if (input.value.trim() !== '') {
+                const chatContainer = document.querySelector('.chat-messages');
+                const messageElement = document.createElement('div');
+                messageElement.className = 'chat-message';
+                messageElement.innerHTML = `<span class="user">You:</span> ${input.value}`;
+                
+                chatContainer.appendChild(messageElement);
+                input.value = '';
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        });
+
+        // Update online count randomly
+        function updateOnlineCount() {
+            const baseCount = 2453;
+            const randomChange = Math.floor(Math.random() * 20) - 10; // -10 to +10
+            const newCount = baseCount + randomChange;
+            document.querySelector('.online-count').textContent = `${newCount.toLocaleString()} online`;
+            
+            setTimeout(updateOnlineCount, 10000); // Update every 10 seconds
+        }
+
+        updateOnlineCount();
+    </script>
+</body>
+</html>
